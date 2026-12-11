@@ -35,6 +35,8 @@ Every controller must have:
 1. **`@UseFilters(DomainErrorToHttpExceptionFilter)`** — at class level, catches domain errors and maps them to HTTP responses
 2. **`@Controller('resource-name')`** — defines the route prefix
 
+A handler without `@ApiResponse` fails the `controller-method-has-api-response` ast-grep rule.
+
 ```typescript
 @UseFilters(DomainErrorToHttpExceptionFilter)
 @Controller('users')

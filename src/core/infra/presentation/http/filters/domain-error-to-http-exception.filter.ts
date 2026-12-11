@@ -12,7 +12,10 @@ import {
   UserNotFoundError,
 } from '../../../../../user/domain/errors/errors';
 import { Response } from 'express';
-import { InvalidUserConsentIdError } from '../../../../../consent/domain/errors/errors';
+import {
+  InvalidIdError as InvalidConsentIdError,
+  InvalidUserConsentIdError,
+} from '../../../../../consent/domain/errors/errors';
 
 @Catch()
 export class DomainErrorToHttpExceptionFilter implements ExceptionFilter {
@@ -58,6 +61,9 @@ export class DomainErrorToHttpExceptionFilter implements ExceptionFilter {
         return new HttpException({ message: exception.message }, 404);
 
       case InvalidUserConsentIdError:
+        return new HttpException({ message: exception.message }, 422);
+
+      case InvalidConsentIdError:
         return new HttpException({ message: exception.message }, 422);
 
       default:

@@ -1,0 +1,9 @@
+id: migration-raw-sql
+message: Migrations use raw SQL. Schema builder calls and varchar are rejected.
+severity: error
+language: TypeScript
+files:
+  - src/core/database/typeorm/migrations/**/*.ts
+rule:
+  kind: program
+  regex: "queryRunner\\.(createTable|addColumn|dropColumn|dropTable|createIndex|createForeignKey|renameTable)|\\bnew Table\\(|(?i)\\bvarchar\\b"

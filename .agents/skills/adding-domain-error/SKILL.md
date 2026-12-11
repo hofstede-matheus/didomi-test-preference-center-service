@@ -89,3 +89,5 @@ case UserEmailAlreadyExistsError:
 3. Error is thrown in the appropriate domain/application code
 4. Error is imported and registered in the exception filter with correct HTTP status
 5. E2E tests verify the correct HTTP status is returned
+
+An unregistered domain error fails `domain-error-to-http-exception.filter.spec.ts`.

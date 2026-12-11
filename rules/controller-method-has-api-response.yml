@@ -1,0 +1,18 @@
+id: controller-method-has-api-response
+message: A controller handler has @ApiResponse.
+severity: error
+language: TypeScript
+files:
+  - src/**/*.controller.ts
+rule:
+  kind: method_definition
+  all:
+    - follows:
+        stopBy: end
+        kind: decorator
+        regex: "@(Get|Post|Put|Patch|Delete)\\b"
+    - not:
+        follows:
+          stopBy: end
+          kind: decorator
+          regex: ApiResponse

@@ -172,7 +172,7 @@ expect(repository.create).toHaveBeenCalledTimes(1);
 ## Running Unit Tests
 
 ```bash
-npm run test:unit
+pnpm test:unit
 ```
 
 Configuration: `test/jest-unit.json` — runs all `*.spec.ts` files under `src/`.

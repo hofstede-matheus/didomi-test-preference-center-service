@@ -24,7 +24,7 @@
     "migration:create": "npm run typeorm:cli migration:create",
     "migration:up": "npm run typeorm:cli migration:run -- -d ./ormconfig.ts",
     "migration:down": "npm run typeorm:cli migration:revert -- -d ./ormconfig.ts",
-    "rulesync:generate": "rulesync generate && node scripts/hooks/write-minimax-hooks.mjs",
+    "rulesync:generate": "rulesync generate",
     "rulesync:check": "rulesync generate --check"
   },
   "dependencies": {

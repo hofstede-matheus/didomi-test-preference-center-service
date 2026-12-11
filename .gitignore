@@ -33,7 +33,6 @@ lerna-debug.log*
 .codex/
 .cursor/
 .grok/
-.minimax/
 
 # IDE - VSCode
 .vscode/*

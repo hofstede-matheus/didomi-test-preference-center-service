@@ -9,7 +9,7 @@ export default registerAs('postgres', () => ({
   database: env.POSTGRES_DB,
 
   synchronize: false,
-  logging: process.env.DATABASE_LOGGING === 'true',
+  logging: env.POSTGRES_LOGGING === 'true',
   migrationsRun: true,
   migrations: ['dist/src/core/database/typeorm/migrations/*.js'],
   entities: ['dist/src/**/infra/database/typeorm/entities/*.entity.js'],

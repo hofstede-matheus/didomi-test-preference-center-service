@@ -15,4 +15,4 @@ rule:
         follows:
           stopBy: end
           kind: decorator
-          regex: UseFilters
+          regex: DomainErrorToHttpExceptionFilter

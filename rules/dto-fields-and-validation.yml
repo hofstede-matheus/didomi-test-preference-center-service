@@ -10,5 +10,6 @@ rule:
       not:
         has:
           kind: decorator
+          regex: ApiProperty
     - kind: import_statement
       regex: "class-validator"

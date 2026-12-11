@@ -69,6 +69,14 @@ docker-compose up db
 
 Domain errors (business rule violations) are thrown in the domain/application layers and caught by a global exception filter (`DomainErrorToHttpExceptionFilter`) which maps them to appropriate HTTP status codes. Every new domain error must be registered in this filter.
 
+## Repository conventions
+
+- Install with pnpm. Do not add `package-lock.json`, `yarn.lock`, or `npm-shrinkwrap.json`.
+- `.env.test` has the same keys as `.env.example`. Every environment name read in `src/`, `test/`, `ormconfig.ts`, and `ormconfig-test.ts` is a key in `.env.example`.
+- Register every Nest module except `AppModule` in `src/core/app.module.ts` and `test/helpers.ts`.
+- A file in `application/usecases/` is named `*.usecase.ts` or `*.usecase.spec.ts`. Each use case has its sibling spec.
+- Each business module under `src/` has `domain/entities`, `domain/errors`, `domain/repositories`, `application/usecases`, `infra/database/typeorm/entities`, `infra/database/typeorm/repositories`, and `infra/presentation/http/dto`.
+
 ## Cross-Module Dependencies
 
 Modules export their repository bindings so other modules can import them. Example: `ConsentModule` imports `UserModule` to verify user existence before creating consents.
@@ -78,8 +86,8 @@ Modules export their repository bindings so other modules can import them. Examp
 **After finishing any task, always run:**
 
 ```bash
-npm run lint    # Fix lint errors
-npm run test    # Ensure all tests pass
+pnpm lint    # Fix lint errors
+pnpm test    # Ensure all tests pass
 ```
 
 Both must pass before considering any task complete.
@@ -88,9 +96,9 @@ Both must pass before considering any task complete.
 
 ## Agent skills and hooks
 
-Edit skills only under `.agents/skills/`, then run `pnpm rulesync:generate`. That refreshes the Claude Code and Grok Build copies and the generated stop hooks. Those harness folders are gitignored. Codex and MiniMax Code read `.agents/skills/` directly.
+Edit skills only under `.agents/skills/`, then run `pnpm rulesync:generate`. That refreshes the Claude Code and Grok Build copies and the generated stop hooks. Those harness folders are gitignored. Codex reads `.agents/skills/` directly.
 
-Codex runs the stop hook after `/hooks` trusts the project. MiniMax runs `.minimax/hooks.json` after Settings, Hooks, Project is enabled.
+Codex runs the stop hook after `/hooks` trusts the project.
 
 ## Detailed Documentation
 

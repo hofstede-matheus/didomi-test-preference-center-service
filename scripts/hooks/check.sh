@@ -8,7 +8,6 @@ DIALECTS = {
     "grok": "followup",
     "claude": "block",
     "codex": "block",
-    "minimax": "block",
 }
 
 
@@ -26,18 +25,27 @@ if dialect not in DIALECTS:
     print(f"Unknown hook dialect: {dialect}", file=sys.stderr)
     sys.exit(1)
 
-biome_status, biome_out = run(["pnpm", "exec", "biome", "check"])
-scan_status, scan_out = run(["pnpm", "exec", "ast-grep", "scan"])
+checks = [
+    (["pnpm", "exec", "biome", "check"], "biome check"),
+    (["pnpm", "exec", "ast-grep", "scan"], "ast-grep scan"),
+    (["pnpm", "typecheck"], "typecheck"),
+    (["pnpm", "test:unit", "--coverage"], "unit tests"),
+    (["pnpm", "rulesync:check"], "rulesync check"),
+]
 
-if biome_status == 0 and scan_status == 0:
+sections = []
+for command, label in checks:
+    status, output = run(command)
+    if status != 0:
+        sections.append(f"--- {label} ---\n{output}")
+
+if not sections:
     print("{}")
     sys.exit(0)
 
 message = (
     "Architecture checks failed. Fix the reported issues. "
-    "Do not run biome check --write.\n\n"
-    f"--- biome check ---\n{biome_out}\n"
-    f"--- ast-grep scan ---\n{scan_out}"
+    "Do not run biome check --write.\n\n" + "\n".join(sections)
 )
 if DIALECTS[dialect] == "followup":
     payload = {"followup_message": message}

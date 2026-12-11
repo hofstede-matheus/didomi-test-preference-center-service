@@ -1,0 +1,10 @@
+id: domain-error-extends-domain-error
+message: A domain error extends DomainError.
+severity: error
+language: TypeScript
+files:
+  - src/**/domain/errors/**/*.ts
+rule:
+  kind: class_declaration
+  not:
+    regex: extends DomainError
