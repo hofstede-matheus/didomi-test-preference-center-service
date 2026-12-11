@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "hooks": {},
+  "cursor": {
+    "hooks": {
+      "stop": [
+        {
+          "command": "scripts/hooks/check.sh cursor",
+          "loop_limit": 3,
+          "timeout": 120
+        }
+      ]
+    }
+  },
+  "grokbuild": {
+    "hooks": {
+      "stop": [
+        {
+          "command": "scripts/hooks/check.sh grok",
+          "loop_limit": 3,
+          "timeout": 120
+        }
+      ]
+    }
+  },
+  "claudecode": {
+    "hooks": {
+      "stop": [
+        {
+          "command": "scripts/hooks/check.sh claude",
+          "timeout": 120
+        }
+      ]
+    }
+  },
+  "codexcli": {
+    "hooks": {
+      "stop": [
+        {
+          "command": "scripts/hooks/check.sh codex",
+          "timeout": 120
+        }
+      ]
+    }
+  }
+}

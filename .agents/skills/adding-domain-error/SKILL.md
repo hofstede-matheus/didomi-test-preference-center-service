@@ -1,3 +1,8 @@
+---
+name: adding-domain-error
+description: Create a new domain error and register it in the HTTP exception filter.
+---
+
 # Skill: Adding a Domain Error
 
 This skill teaches how to create a new domain error and register it in the HTTP exception filter.

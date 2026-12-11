@@ -1,3 +1,8 @@
+---
+name: new-module
+description: Create a new module following the project's Clean Architecture pattern.
+---
+
 # Skill: Creating a New Module
 
 This skill provides a step-by-step guide for creating a new module following the project's Clean Architecture pattern.

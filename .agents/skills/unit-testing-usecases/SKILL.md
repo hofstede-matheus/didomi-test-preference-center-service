@@ -1,3 +1,8 @@
+---
+name: unit-testing-usecases
+description: Write unit tests for use cases by mocking infrastructure dependencies.
+---
+
 # Skill: Unit Testing Use Cases
 
 This skill teaches how to write unit tests for use cases in this project. Unit tests validate business logic in isolation by mocking infrastructure dependencies (repositories).

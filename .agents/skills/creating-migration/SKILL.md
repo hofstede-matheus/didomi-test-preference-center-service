@@ -1,3 +1,8 @@
+---
+name: creating-migration
+description: Create database migrations following the project's conventions.
+---
+
 # Skill: Creating a TypeORM Migration
 
 This skill teaches how to create database migrations following the project's conventions.

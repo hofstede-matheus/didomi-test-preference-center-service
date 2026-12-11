@@ -28,6 +28,13 @@ lerna-debug.log*
 .settings/
 *.sublime-workspace
 
+# Generated agent harness files. Sources stay in .agents/ and .rulesync/.
+.claude/
+.codex/
+.cursor/
+.grok/
+.minimax/
+
 # IDE - VSCode
 .vscode/*
 !.vscode/settings.json
