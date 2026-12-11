@@ -8,7 +8,7 @@ This is a NestJS REST API for managing user consent preferences (e.g., email not
 
 - **Runtime**: Node.js 26 with TypeScript 6.0.3
 - **Framework**: NestJS 12
-- **Database**: PostgreSQL 17.2 with TypeORM 1.1
+- **Database**: PostgreSQL 19.0 with TypeORM 1.1
 - **Testing**: Jest + Supertest
 - **Package Manager**: pnpm
 

@@ -8,11 +8,11 @@ services:
     depends_on:
       - 'db'
   db:
-    image: 'postgres:17.2-alpine'
+    image: 'postgres:19.0-alpine'
     ports:
       - '5432:5432'
     volumes:
-      - 'postgres_data:/var/lib/postgresql/data'
+      - 'postgres_data:/var/lib/postgresql'
       - ./initdb.sql:/docker-entrypoint-initdb.d/init.sql
     environment:
       - POSTGRES_USER=didomi
