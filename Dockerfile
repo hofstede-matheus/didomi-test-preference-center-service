@@ -1,4 +1,4 @@
-FROM node:24.15.0-alpine
+FROM node:26.15.0-alpine
 
 WORKDIR /usr/src/app
 
