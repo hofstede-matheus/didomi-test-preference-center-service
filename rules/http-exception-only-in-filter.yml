@@ -1,0 +1,10 @@
+id: http-exception-only-in-filter
+message: HTTP exceptions are constructed only in the HTTP error filter.
+severity: error
+language: TypeScript
+files:
+  - src/**/*.ts
+ignores:
+  - src/core/infra/presentation/http/filters/domain-error-to-http-exception.filter.ts
+rule:
+  pattern: new HttpException($$$ARGS)

@@ -1,0 +1,21 @@
+id: use-case-shape
+message: A use case is injectable, implements UseCase, and declares execute.
+severity: error
+language: TypeScript
+files:
+  - src/**/application/usecases/*.usecase.ts
+rule:
+  kind: class_declaration
+  any:
+    - not:
+        follows:
+          stopBy: end
+          kind: decorator
+          regex: Injectable
+    - not:
+        regex: "implements UseCase"
+    - not:
+        has:
+          stopBy: end
+          kind: method_definition
+          regex: "\\bexecute\\b"

@@ -1,0 +1,14 @@
+id: repository-bound-to-typeorm-class
+message: A repository Symbol is bound to a TypeOrm class.
+severity: error
+language: TypeScript
+files:
+  - src/**/*.module.ts
+rule:
+  pattern: "{ provide: $NAME, useClass: $IMPL }"
+constraints:
+  NAME:
+    regex: "Repository$"
+  IMPL:
+    not:
+      regex: "^TypeOrm"

@@ -1,0 +1,12 @@
+id: repository-symbol-token
+message: A domain repository file exports an interface and a Symbol with the same name.
+severity: error
+language: TypeScript
+files:
+  - src/**/domain/repositories/**/*.ts
+rule:
+  pattern: export interface $NAME { $$$BODY }
+  not:
+    precedes:
+      stopBy: end
+      pattern: export const $NAME = Symbol($$$)

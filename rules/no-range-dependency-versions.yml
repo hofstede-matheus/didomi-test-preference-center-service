@@ -1,0 +1,15 @@
+id: no-range-dependency-versions
+message: Pin dependency versions. Do not use ^ or ~.
+severity: error
+language: JSON
+files:
+  - package.json
+rule:
+  kind: string
+  regex: "[\\^~]"
+  inside:
+    stopBy: end
+    kind: pair
+    has:
+      field: key
+      regex: "\"(dependencies|devDependencies|peerDependencies|optionalDependencies|overrides)\""

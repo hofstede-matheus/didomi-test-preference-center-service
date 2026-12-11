@@ -211,3 +211,20 @@ erDiagram
 
     users ||--o{ users_consents : has
 ```
+
+## Harness
+
+The agent harness is split into two kinds.
+
+**Computational** checks return pass or fail. The agent cannot satisfy them by explaining.
+
+- **Biome** lints and formats TypeScript. `pnpm lint` runs `biome check --write`.
+- **ast-grep** scans the tree with the rules in `rules/`. Those rules keep the clean-architecture boundaries (controllers, use cases, domain, TypeORM, migrations) and reject `^` or `~` dependency versions in `package.json`.
+- **Cursor stop hook** (`.cursor/hooks/check.sh`) runs after an agent turn. It runs `biome check` without `--write` and `ast-grep scan`. A failure is sent back to the agent.
+- **Tests** are Jest. Unit tests cover use cases with mocked repositories. End-to-end tests call the HTTP API against a real database.
+
+**Inferential** guidance is text the agent reads and follows.
+
+- **`AGENTS.md`** is the entry point. It describes the stack, the module layout, and the requirement to run lint and tests before finishing.
+- **`docs/*.AGENTS.md`** explain clean architecture, the source layout, controllers and Swagger, and the testing setup.
+- **Skills** in `.agents/skills/` are procedures for a new module, a new endpoint, a domain error, a migration, and for unit and integration tests.

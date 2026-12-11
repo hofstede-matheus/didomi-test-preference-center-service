@@ -1,0 +1,18 @@
+id: controller-uses-domain-error-filter
+message: A controller uses the domain-error filter.
+severity: error
+language: TypeScript
+files:
+  - src/**/*.controller.ts
+rule:
+  kind: class_declaration
+  all:
+    - follows:
+        stopBy: end
+        kind: decorator
+        regex: Controller
+    - not:
+        follows:
+          stopBy: end
+          kind: decorator
+          regex: UseFilters

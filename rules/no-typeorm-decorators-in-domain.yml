@@ -1,0 +1,9 @@
+id: no-typeorm-decorators-in-domain
+message: Domain files do not use TypeORM decorators.
+severity: error
+language: TypeScript
+files:
+  - src/**/domain/**/*.ts
+rule:
+  kind: decorator
+  regex: "@(Entity|Column|PrimaryColumn|CreateDateColumn)\\b"

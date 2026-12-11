@@ -1,0 +1,9 @@
+id: no-synchronize-true
+message: Schema sync is not enabled. Migrations own the schema.
+severity: error
+language: TypeScript
+files:
+  - src/**/*.ts
+rule:
+  kind: program
+  regex: "synchronize:\\s*true\\b"
