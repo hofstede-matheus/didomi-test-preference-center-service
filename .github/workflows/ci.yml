@@ -31,6 +31,7 @@ jobs:
       - run: pnpm exec ast-grep scan
 
   typecheck:
+    needs: [lint, ast-grep]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -39,6 +40,7 @@ jobs:
       - run: pnpm typecheck
 
   build:
+    needs: [typecheck]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -47,6 +49,7 @@ jobs:
       - run: pnpm build
 
   unit:
+    needs: [build]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -55,6 +58,7 @@ jobs:
       - run: pnpm test:unit --coverage
 
   e2e:
+    needs: [unit]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
