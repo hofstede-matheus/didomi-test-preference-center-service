@@ -92,11 +92,17 @@
   "overrides": {
     "@nestjs/cli": {
       "minimatch": "11.0.12"
+    },
+    "glob": "14.0.9",
+    "test-exclude": {
+      "minimatch": "11.0.12"
     }
   },
   "pnpm": {
     "overrides": {
-      "@nestjs/cli>minimatch": "11.0.12"
+      "@nestjs/cli>minimatch": "11.0.12",
+      "glob@>=10 <14.0.6": "14.0.9",
+      "test-exclude>minimatch": "11.0.12"
     }
   }
 }
