@@ -1,4 +1,4 @@
-import { forwardRef, Module } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { UpdateUserConsentUseCase } from './application/usecases/UpdateUserConsent.usecase';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserConsentTypeOrmEntity } from './infra/database/typeorm/entities/user-consent.entity';

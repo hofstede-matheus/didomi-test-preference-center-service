@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
-import * as request from 'supertest';
+import request from 'supertest';
 import { App } from 'supertest/types';
 import { CreateUserRequest } from '../src/user/infra/presentation/http/dto/create-user';
 import { connectionSource } from '../ormconfig-test';
