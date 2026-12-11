@@ -1,0 +1,11 @@
+id: no-nestjs-outside-domain-services
+message: Only domain services may import @nestjs.
+severity: error
+language: TypeScript
+files:
+  - src/**/domain/**/*.ts
+ignores:
+  - src/**/domain/services/**/*.ts
+rule:
+  kind: import_statement
+  regex: "@nestjs/"

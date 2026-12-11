@@ -1,0 +1,11 @@
+id: typeorm-repository-import-only-in-module
+message: Only a Nest module imports a TypeORM repository class.
+severity: error
+language: TypeScript
+files:
+  - src/**/*.ts
+ignores:
+  - src/**/*.module.ts
+rule:
+  kind: import_statement
+  regex: "infra/database/typeorm/repositories"

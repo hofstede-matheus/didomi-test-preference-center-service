@@ -1,0 +1,11 @@
+id: migration-location
+message: A MigrationInterface lives in the migrations folder.
+severity: error
+language: TypeScript
+files:
+  - src/**/*.ts
+ignores:
+  - src/core/database/typeorm/migrations/**/*.ts
+rule:
+  kind: class_declaration
+  regex: "implements MigrationInterface"

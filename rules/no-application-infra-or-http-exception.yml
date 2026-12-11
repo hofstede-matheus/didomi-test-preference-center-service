@@ -1,0 +1,11 @@
+id: no-application-infra-or-http-exception
+message: Application code does not import infrastructure or throw HTTP exceptions.
+severity: error
+language: TypeScript
+files:
+  - src/**/application/**/*.ts
+rule:
+  any:
+    - kind: import_statement
+      regex: "(/infra/|@nestjs/typeorm|['\"]typeorm['\"]|['\"]express['\"])"
+    - pattern: new HttpException($$$ARGS)

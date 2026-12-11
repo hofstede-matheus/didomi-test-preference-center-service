@@ -1,0 +1,16 @@
+id: typeorm-entity-naming
+message: A persistence class is named TypeOrmEntity and uses @Entity.
+severity: error
+language: TypeScript
+files:
+  - src/**/infra/database/typeorm/entities/**/*.ts
+rule:
+  kind: class_declaration
+  any:
+    - not:
+        regex: "class \\w*TypeOrmEntity\\b"
+    - not:
+        follows:
+          stopBy: end
+          kind: decorator
+          regex: "@Entity"

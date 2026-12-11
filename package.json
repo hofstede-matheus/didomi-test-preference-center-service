@@ -12,7 +12,7 @@
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
-    "lint": "biome check --write",
+    "lint": "biome check --write && ast-grep scan",
     "test": "jest --runInBand",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage --runInBand",
@@ -38,6 +38,7 @@
     "uuid": "14.0.3"
   },
   "devDependencies": {
+    "@ast-grep/cli": "0.51.3",
     "@biomejs/biome": "2.6.10",
     "@nestjs/cli": "12.0.15",
     "@nestjs/schematics": "12.0.17",

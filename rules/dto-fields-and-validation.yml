@@ -1,0 +1,14 @@
+id: dto-field-has-decorator
+message: A DTO field has a decorator.
+severity: error
+language: TypeScript
+files:
+  - src/**/presentation/http/dto/**/*.ts
+rule:
+  any:
+    - kind: public_field_definition
+      not:
+        has:
+          kind: decorator
+    - kind: import_statement
+      regex: "class-validator"

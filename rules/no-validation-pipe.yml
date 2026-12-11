@@ -1,0 +1,8 @@
+id: no-validation-pipe
+message: The app does not register ValidationPipe.
+severity: error
+language: TypeScript
+files:
+  - src/**/*.ts
+rule:
+  pattern: ValidationPipe
