@@ -190,7 +190,7 @@ Each module is divided in the layers above.
 
 ### Database
 
-- PostgreSQL 17.2
+- PostgreSQL 19.0
 
 #### Database Schema
 
