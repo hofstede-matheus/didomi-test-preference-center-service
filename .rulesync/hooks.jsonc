@@ -7,7 +7,7 @@
         {
           "command": "scripts/hooks/check.sh cursor",
           "loop_limit": 3,
-          "timeout": 120
+          "timeout": 180
         }
       ]
     }
@@ -18,7 +18,7 @@
         {
           "command": "scripts/hooks/check.sh grok",
           "loop_limit": 3,
-          "timeout": 120
+          "timeout": 180
         }
       ]
     }
@@ -28,7 +28,7 @@
       "stop": [
         {
           "command": "scripts/hooks/check.sh claude",
-          "timeout": 120
+          "timeout": 180
         }
       ]
     }
@@ -38,7 +38,7 @@
       "stop": [
         {
           "command": "scripts/hooks/check.sh codex",
-          "timeout": 120
+          "timeout": 180
         }
       ]
     }

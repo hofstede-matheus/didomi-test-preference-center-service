@@ -5,10 +5,10 @@
 ```bash
 cp .env.example .env
 
-npm ci
+pnpm install
 
 docker-compose up db # In a separate terminal or --detach
-npm run start:dev
+pnpm start:dev
 ```
 
 ## Tests
@@ -17,13 +17,13 @@ npm run start:dev
 
 ```bash
 # all tests
-$ npm run test
+$ pnpm test
 
 # unit tests
-$ npm run test:unit
+$ pnpm test:unit
 
 # integration tests
-$ npm run test:e2e
+$ pnpm test:e2e
 
 # unit coverage (100% of application and domain code)
 $ pnpm test:unit --coverage
@@ -231,17 +231,17 @@ The agent harness is split into two kinds.
 
 - **Biome** lints and formats TypeScript. `pnpm lint` runs `biome check --write`.
 - **ast-grep** scans the tree with the rules in `rules/`. Those rules keep the clean-architecture boundaries (controllers, use cases, domain, TypeORM, migrations) and reject `^` or `~` dependency versions in `package.json`.
-- **Stop hook** (`scripts/hooks/check.sh`) runs after an agent turn for Cursor, Claude Code, Codex, Grok Build, and MiniMax Code. It runs `biome check` without `--write` and `ast-grep scan`. A failure is sent back to the agent.
+- **Stop hook** (`scripts/hooks/check.sh`) runs after an agent turn for Cursor, Claude Code, Codex, and Grok Build. It runs `biome check` without `--write`, `ast-grep scan`, `pnpm typecheck`, `pnpm test:unit --coverage`, and `pnpm rulesync:check`. A failure is sent back to the agent.
 - **Tests** are Jest. Unit tests cover use cases with mocked repositories. End-to-end tests call the HTTP API against a real database.
 
 **Inferential** guidance is text the agent reads and follows.
 
-- **`AGENTS.md`** is the entry point. It describes the stack, the module layout, and the requirement to run lint and tests before finishing.
+- **`AGENTS.md`** is the entry point. It describes the stack, the module layout, the repository conventions, and the requirement to run lint and tests before finishing.
 - **`docs/*.AGENTS.md`** explain clean architecture, the source layout, controllers and Swagger, and the testing setup.
 - **Skills** in `.agents/skills/` are procedures for a new module, a new endpoint, a domain error, a migration, and for unit and integration tests. Edit them only in that directory. Rulesync reads it from there.
 
 ### Rulesync
 
-`pnpm rulesync:generate` writes `.claude/skills/`, `.grok/skills/`, and the Claude Code, Codex, Grok Build, Cursor, and MiniMax hook files. Those folders are gitignored. Codex and MiniMax Code load `.agents/skills/` themselves. `pnpm rulesync:check` reports drift in the generated files.
+`pnpm rulesync:generate` writes `.claude/skills/`, `.grok/skills/`, and the Claude Code, Codex, Grok Build, and Cursor hook files. Those folders are gitignored. Codex loads `.agents/skills/` itself. `pnpm rulesync:check` reports drift in the generated files.
 
-Codex runs the hook after `/hooks` trusts the project. MiniMax runs `.minimax/hooks.json` after Settings, Hooks, Project is enabled.
+Codex runs the hook after `/hooks` trusts the project.

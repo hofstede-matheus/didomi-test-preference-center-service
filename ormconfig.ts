@@ -11,7 +11,7 @@ export const connectionSource = new DataSource({
   database: process.env.POSTGRES_DB,
 
   synchronize: false,
-  logging: process.env.DATABASE_LOGGING === 'true',
+  logging: process.env.POSTGRES_LOGGING === 'true',
 
   entities: ['src/**/infra/database/typeorm/entities/*.entity.ts'],
   migrations: ['src/core/database/typeorm/migrations/*.ts'],

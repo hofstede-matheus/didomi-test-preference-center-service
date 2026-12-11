@@ -198,7 +198,7 @@ If tests fail with `TypeORMError: Driver not Connected`, the database container 
 ## Running E2E Tests
 
 ```bash
-npm run test:e2e
+pnpm test:e2e
 ```
 
 Configuration: `test/jest-e2e.json` — runs all `*.e2e-spec.ts` files under `test/`.

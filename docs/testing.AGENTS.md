@@ -13,10 +13,10 @@ The project uses two complementary test levels:
 
 | Command | Description |
 |---------|-------------|
-| `npm run test` | Run all tests (unit + e2e) sequentially |
-| `npm run test:unit` | Run only unit tests |
-| `npm run test:e2e` | Run only e2e tests |
-| `npm run test:unit -- --coverage` | Run unit tests and require 100% coverage of application and domain code |
+| `pnpm test` | Run all tests (unit + e2e) sequentially |
+| `pnpm test:unit` | Run only unit tests |
+| `pnpm test:e2e` | Run only e2e tests |
+| `pnpm test:unit --coverage` | Run unit tests and require 100% coverage of application and domain code |
 
 ## Configuration Files
 
@@ -78,8 +78,8 @@ The test database (`didomi_test`) is configured in `.env.test`. Migrations run a
 **After finishing any task, always run:**
 
 ```bash
-npm run lint    # Fix any lint errors
-npm run test    # Ensure all tests pass
+pnpm lint    # Fix any lint errors
+pnpm test    # Ensure all tests pass
 ```
 
 These two commands must pass before considering any task complete.
