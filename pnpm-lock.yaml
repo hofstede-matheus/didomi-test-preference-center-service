@@ -80,6 +80,9 @@ importers:
       '@types/supertest':
         specifier: 7.2.1
         version: 7.2.1
+      dotenv:
+        specifier: 18.0.3
+        version: 18.0.3
       jest:
         specifier: 30.5.2
         version: 30.5.2(@types/node@26.6.12)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@6.0.3))
