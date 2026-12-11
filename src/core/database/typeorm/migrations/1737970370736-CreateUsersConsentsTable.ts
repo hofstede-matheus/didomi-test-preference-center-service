@@ -1,6 +1,8 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
-export class CreateUsersConsentsTable1737970370736 implements MigrationInterface {
+export class CreateUsersConsentsTable1737970370736
+  implements MigrationInterface
+{
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(`
       CREATE TABLE "users-consents" (
