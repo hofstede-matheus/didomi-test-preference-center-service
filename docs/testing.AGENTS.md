@@ -16,7 +16,7 @@ The project uses two complementary test levels:
 | `npm run test` | Run all tests (unit + e2e) sequentially |
 | `npm run test:unit` | Run only unit tests |
 | `npm run test:e2e` | Run only e2e tests |
-| `npm run test:cov` | Run all tests with coverage report (93% line threshold) |
+| `npm run test:unit -- --coverage` | Run unit tests and require 100% coverage of application and domain code |
 
 ## Configuration Files
 

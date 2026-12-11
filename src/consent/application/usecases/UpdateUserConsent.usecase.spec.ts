@@ -55,6 +55,20 @@ describe('UpdateUserConsentUseCase', () => {
     expect(userConsentRepository.create).toHaveBeenCalledTimes(0);
   });
 
+  it('should not create a consent when the user does not exist', async () => {
+    const id = uuidv4();
+    jest.spyOn(userRepository, 'findById').mockResolvedValueOnce(null);
+
+    await expect(
+      updateUserConsentUseCase.execute({
+        user: { id },
+        consents: [{ id: 'email_notifications', enabled: true }],
+      }),
+    ).rejects.toThrow(UserNotFoundError);
+    expect(userRepository.findById).toHaveBeenCalledTimes(1);
+    expect(userConsentRepository.create).toHaveBeenCalledTimes(0);
+  });
+
   it('should not create a consent with invalid consent id', async () => {
     // Arrange
     const id = uuidv4();
