@@ -86,6 +86,12 @@ Both must pass before considering any task complete.
 
 **Troubleshooting:** If tests fail with `TypeORMError: Driver not Connected`, the database container is not running. Start it with `docker-compose up db`.
 
+## Agent skills and hooks
+
+Edit skills only under `.agents/skills/`, then run `pnpm rulesync:generate`. That refreshes the Claude Code and Grok Build copies and the generated stop hooks. Those harness folders are gitignored. Codex and MiniMax Code read `.agents/skills/` directly.
+
+Codex runs the stop hook after `/hooks` trusts the project. MiniMax runs `.minimax/hooks.json` after Settings, Hooks, Project is enabled.
+
 ## Detailed Documentation
 
 For deeper context, see these documents:

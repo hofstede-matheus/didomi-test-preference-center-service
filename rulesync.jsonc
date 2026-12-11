@@ -1,0 +1,11 @@
+{
+  "$schema": "https://github.com/dyoshikawa/rulesync/releases/latest/download/config-schema.json",
+  "inputRoots": [".rulesync", ".agents"],
+  "targets": {
+    "claudecode": ["skills", "hooks"],
+    "grokbuild": ["skills", "hooks"],
+    "codexcli": ["hooks"],
+    "cursor": ["hooks"]
+  },
+  "delete": true
+}

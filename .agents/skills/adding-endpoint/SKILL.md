@@ -1,3 +1,8 @@
+---
+name: adding-endpoint
+description: Add a new endpoint to an existing module without creating a whole new module.
+---
+
 # Skill: Adding an Endpoint to an Existing Module
 
 This skill teaches how to add a new endpoint to an existing module without creating a whole new module.

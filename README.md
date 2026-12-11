@@ -231,11 +231,17 @@ The agent harness is split into two kinds.
 
 - **Biome** lints and formats TypeScript. `pnpm lint` runs `biome check --write`.
 - **ast-grep** scans the tree with the rules in `rules/`. Those rules keep the clean-architecture boundaries (controllers, use cases, domain, TypeORM, migrations) and reject `^` or `~` dependency versions in `package.json`.
-- **Cursor stop hook** (`.cursor/hooks/check.sh`) runs after an agent turn. It runs `biome check` without `--write` and `ast-grep scan`. A failure is sent back to the agent.
+- **Stop hook** (`scripts/hooks/check.sh`) runs after an agent turn for Cursor, Claude Code, Codex, Grok Build, and MiniMax Code. It runs `biome check` without `--write` and `ast-grep scan`. A failure is sent back to the agent.
 - **Tests** are Jest. Unit tests cover use cases with mocked repositories. End-to-end tests call the HTTP API against a real database.
 
 **Inferential** guidance is text the agent reads and follows.
 
 - **`AGENTS.md`** is the entry point. It describes the stack, the module layout, and the requirement to run lint and tests before finishing.
 - **`docs/*.AGENTS.md`** explain clean architecture, the source layout, controllers and Swagger, and the testing setup.
-- **Skills** in `.agents/skills/` are procedures for a new module, a new endpoint, a domain error, a migration, and for unit and integration tests.
+- **Skills** in `.agents/skills/` are procedures for a new module, a new endpoint, a domain error, a migration, and for unit and integration tests. Edit them only in that directory. Rulesync reads it from there.
+
+### Rulesync
+
+`pnpm rulesync:generate` writes `.claude/skills/`, `.grok/skills/`, and the Claude Code, Codex, Grok Build, Cursor, and MiniMax hook files. Those folders are gitignored. Codex and MiniMax Code load `.agents/skills/` themselves. `pnpm rulesync:check` reports drift in the generated files.
+
+Codex runs the hook after `/hooks` trusts the project. MiniMax runs `.minimax/hooks.json` after Settings, Hooks, Project is enabled.

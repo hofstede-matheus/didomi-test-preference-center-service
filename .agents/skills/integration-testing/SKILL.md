@@ -1,3 +1,8 @@
+---
+name: integration-testing
+description: Write end-to-end integration tests that exercise the full HTTP request lifecycle with a real PostgreSQL database.
+---
+
 # Skill: Integration (E2E) Testing
 
 This skill teaches how to write end-to-end integration tests that exercise the full HTTP request lifecycle with a real PostgreSQL database.
