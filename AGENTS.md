@@ -46,7 +46,7 @@ pnpm build              # Build the project
 pnpm test:unit          # Run unit tests
 pnpm test:e2e           # Run e2e tests (requires running DB)
 pnpm test               # Run all tests
-pnpm test:cov           # Run tests with coverage (93% threshold)
+pnpm test:unit --coverage # Unit tests; 100% on application and domain code
 
 pnpm lint               # Lint and auto-fix
 

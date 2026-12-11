@@ -9,5 +9,21 @@
   },
   "transformIgnorePatterns": [
     "node_modules/(?!.*(@nestjs|uuid))"
-  ]
+  ],
+  "collectCoverageFrom": [
+    "**/application/**/*.ts",
+    "!**/*.spec.ts",
+    "**/domain/**/*.ts",
+    "core/shared/helpers/errors.ts",
+    "core/constants.ts"
+  ],
+  "coverageDirectory": "../coverage",
+  "coverageThreshold": {
+    "global": {
+      "statements": 100,
+      "branches": 100,
+      "functions": 100,
+      "lines": 100
+    }
+  }
 }

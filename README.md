@@ -25,9 +25,20 @@ $ npm run test:unit
 # integration tests
 $ npm run test:e2e
 
-# test coverage (93% line coverage 💪)
-$ npm run test:cov
+# unit coverage (100% of application and domain code)
+$ pnpm test:unit --coverage
 ```
+
+## Continuous integration
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on pull requests and on pushes to `main`:
+
+- `pnpm exec biome ci` checks formatting and lint. It does not rewrite files. Local `pnpm lint` still autofixes.
+- `pnpm exec ast-grep scan`
+- `pnpm typecheck`
+- `pnpm build`
+- `pnpm test:unit --coverage` requires 100% statements, branches, functions, and lines for application and domain code
+- `pnpm test:e2e` runs against PostgreSQL 19
 
 The approach of testing was unit tests the application layer, mocking repositories, and integration tests using a real database connection.
 
