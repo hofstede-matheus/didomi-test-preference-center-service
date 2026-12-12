@@ -22,6 +22,14 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm exec biome ci
 
+  specs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm check:specs
+
   architecture:
     runs-on: ubuntu-latest
     timeout-minutes: 15
