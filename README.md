@@ -34,7 +34,8 @@ $ pnpm test:unit --coverage
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on pull requests and on pushes to `main`:
 
 - `pnpm exec biome ci` checks formatting and lint. It does not rewrite files. Local `pnpm lint` still autofixes.
-- `pnpm exec ast-grep scan`
+- `pnpm lint:ast-grep` scans the structural rules in `rules/`
+- `pnpm lint:deps` checks layer imports and circular dependencies
 - `pnpm typecheck`
 - `pnpm build`
 - `pnpm test:unit --coverage` requires 100% statements, branches, functions, and lines for application and domain code
@@ -229,9 +230,10 @@ The agent harness is split into two kinds.
 
 **Computational** checks return pass or fail. The agent cannot satisfy them by explaining.
 
-- **Biome** lints and formats TypeScript. `pnpm lint` runs `biome check --write`.
-- **ast-grep** scans the tree with the rules in `rules/`. Those rules keep the clean-architecture boundaries (controllers, use cases, domain, TypeORM, migrations) and reject `^` or `~` dependency versions in `package.json`.
-- **Stop hook** (`scripts/hooks/check.sh`) runs after an agent turn for Cursor, Claude Code, Codex, and Grok Build. It runs `biome check` without `--write`, `ast-grep scan`, `pnpm typecheck`, `pnpm test:unit --coverage`, and `pnpm rulesync:check`. A failure is sent back to the agent.
+- **Biome** lints and formats TypeScript. `pnpm lint` runs `pnpm lint:biome` (`biome check --write`), `pnpm lint:ast-grep`, and `pnpm lint:deps`.
+- **ast-grep** scans the tree with the rules in `rules/`. Those rules keep the structural boundaries (use cases, DTOs, TypeORM entities, migrations, domain errors) and reject `^` or `~` dependency versions in `package.json`.
+- **dependency-cruiser** checks layer imports and circular dependencies. Domain does not depend on application, infrastructure, or TypeORM. Application does not depend on infrastructure, TypeORM, or Express. Controllers do not import repositories, domain services, or TypeORM. Only a Nest module imports a TypeORM repository class.
+- **Stop hook** (`scripts/hooks/check.sh`) runs after an agent turn for Cursor, Claude Code, Codex, and Grok Build. It runs `biome check` without `--write`, `pnpm lint:ast-grep`, `pnpm lint:deps`, `pnpm typecheck`, `pnpm test:unit --coverage`, and `pnpm rulesync:check`. A failure is sent back to the agent.
 - **Tests** are Jest. Unit tests cover use cases with mocked repositories. End-to-end tests call the HTTP API against a real database.
 
 **Inferential** guidance is text the agent reads and follows.

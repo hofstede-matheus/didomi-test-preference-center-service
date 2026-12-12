@@ -22,16 +22,17 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm exec biome ci
 
-  ast-grep:
+  architecture:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
-      - run: pnpm exec ast-grep scan
+      - run: pnpm lint:ast-grep
+      - run: pnpm lint:deps
 
   typecheck:
-    needs: [lint, ast-grep]
+    needs: [lint, architecture]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
