@@ -1,0 +1,8 @@
+{
+  "file-name": ["on", { "style": "kebab-case" }],
+  "no-dupe-scenario-names": ["on", "in-feature"],
+  "no-empty-file": "on",
+  "no-files-without-scenarios": "on",
+  "no-unnamed-features": "on",
+  "no-unnamed-scenarios": "on"
+}

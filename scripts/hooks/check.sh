@@ -26,12 +26,7 @@ if dialect not in DIALECTS:
     sys.exit(1)
 
 checks = [
-    (["pnpm", "exec", "biome", "check"], "biome check"),
-    (["pnpm", "lint:ast-grep"], "ast-grep scan"),
-    (["pnpm", "lint:deps"], "dependency-cruiser"),
-    (["pnpm", "typecheck"], "typecheck"),
-    (["pnpm", "test:unit", "--coverage"], "unit tests"),
-    (["pnpm", "rulesync:check"], "rulesync check"),
+    (["pnpm", "harness"], "harness"),
 ]
 
 sections = []

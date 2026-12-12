@@ -49,6 +49,8 @@ pnpm test               # Run all tests
 pnpm test:unit --coverage # Unit tests; 100% on application and domain code
 
 pnpm lint               # Lint and auto-fix
+pnpm check:specs        # Validate Gherkin behavioral specifications
+pnpm harness            # Run the agent verification checks
 
 pnpm migration:create   # Create a new TypeORM migration
 pnpm migration:up       # Run pending migrations
@@ -91,6 +93,12 @@ pnpm test    # Ensure all tests pass
 ```
 
 Both must pass before considering any task complete.
+
+## Behavioral Specifications
+
+- Read relevant Gherkin specs in `docs/features/` before exploring source code.
+- Preserve documented behavior and update specs when behavior changes.
+- Run `pnpm harness` before completing code changes.
 
 **Troubleshooting:** If tests fail with `TypeORMError: Driver not Connected`, the database container is not running. Start it with `docker-compose up db`.
 

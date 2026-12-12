@@ -233,7 +233,8 @@ The agent harness is split into two kinds.
 - **Biome** lints and formats TypeScript. `pnpm lint` runs `pnpm lint:biome` (`biome check --write`), `pnpm lint:ast-grep`, and `pnpm lint:deps`.
 - **ast-grep** scans the tree with the rules in `rules/`. Those rules keep the structural boundaries (use cases, DTOs, TypeORM entities, migrations, domain errors) and reject `^` or `~` dependency versions in `package.json`.
 - **dependency-cruiser** checks layer imports and circular dependencies. Domain does not depend on application, infrastructure, or TypeORM. Application does not depend on infrastructure, TypeORM, or Express. Controllers do not import repositories, domain services, or TypeORM. Only a Nest module imports a TypeORM repository class.
-- **Stop hook** (`scripts/hooks/check.sh`) runs after an agent turn for Cursor, Claude Code, Codex, and Grok Build. It runs `biome check` without `--write`, `pnpm lint:ast-grep`, `pnpm lint:deps`, `pnpm typecheck`, `pnpm test:unit --coverage`, and `pnpm rulesync:check`. A failure is sent back to the agent.
+- **Stop hook** (`scripts/hooks/check.sh`) runs after an agent turn for Cursor, Claude Code, Codex, and Grok Build. It runs `pnpm harness`: `biome check` without `--write`, `pnpm lint:ast-grep`, `pnpm lint:deps`, `pnpm typecheck`, `pnpm check:specs`, `pnpm test:unit --coverage`, and `pnpm rulesync:check`. A failure is sent back to the agent.
+- **Gherkin specs** in `docs/features/` describe behavior for agents. `pnpm check:specs` parses them and checks their structure. It does not execute them.
 - **Tests** are Jest. Unit tests cover use cases with mocked repositories. End-to-end tests call the HTTP API against a real database.
 
 **Inferential** guidance is text the agent reads and follows.
