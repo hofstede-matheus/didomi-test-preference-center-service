@@ -1,9 +1,0 @@
-id: no-domain-infra-imports
-message: Domain code does not import infrastructure or TypeORM.
-severity: error
-language: TypeScript
-files:
-  - src/**/domain/**/*.ts
-rule:
-  kind: import_statement
-  regex: "(/infra/|@nestjs/typeorm|['\"]typeorm['\"])"

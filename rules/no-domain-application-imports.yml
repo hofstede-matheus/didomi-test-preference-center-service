@@ -1,9 +1,0 @@
-id: no-domain-application-imports
-message: Domain code does not import the application layer.
-severity: error
-language: TypeScript
-files:
-  - src/**/domain/**/*.ts
-rule:
-  kind: import_statement
-  regex: /application/

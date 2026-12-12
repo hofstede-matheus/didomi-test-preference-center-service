@@ -27,7 +27,8 @@ if dialect not in DIALECTS:
 
 checks = [
     (["pnpm", "exec", "biome", "check"], "biome check"),
-    (["pnpm", "exec", "ast-grep", "scan"], "ast-grep scan"),
+    (["pnpm", "lint:ast-grep"], "ast-grep scan"),
+    (["pnpm", "lint:deps"], "dependency-cruiser"),
     (["pnpm", "typecheck"], "typecheck"),
     (["pnpm", "test:unit", "--coverage"], "unit tests"),
     (["pnpm", "rulesync:check"], "rulesync check"),

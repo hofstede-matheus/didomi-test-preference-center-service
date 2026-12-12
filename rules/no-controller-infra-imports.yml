@@ -1,9 +1,0 @@
-id: no-controller-infra-imports
-message: Controllers do not import repositories, domain services, or TypeORM.
-severity: error
-language: TypeScript
-files:
-  - src/**/*.controller.ts
-rule:
-  kind: import_statement
-  regex: "(domain/repositories|domain/services|infra/database|@nestjs/typeorm|['\"]typeorm['\"])"
